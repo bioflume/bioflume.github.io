@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gökberk Kabacaoğlu, Durham University</title>
+<meta name="description" content="Gökberk Kabacaoğlu (Gokberk Kabacaoglu), Assistant Professor in Computer Science at Durham University, develops fast boundary integral algorithms for cells, vesicles, drops and fibres in Stokes flow, with scientific machine learning, MPI and GPU computing. Author of the open-source code stokesia.">
+<link rel="canonical" href="https://bioflume.github.io/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#12296b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gökberk Kabacaoğlu, Durham University">
+<meta property="og:description" content="Fast algorithms for cells, vesicles, drops and fibres in Stokes flow: boundary integral equations, scientific machine learning, MPI and GPU computing.">
+<meta property="og:url" content="https://bioflume.github.io/">
+<meta property="og:image" content="https://bioflume.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vesicles, drops and elastic fibres carried by a row of vortices.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Gökberk Kabacaoğlu",
+  "alternateName": "Gokberk Kabacaoglu",
+  "jobTitle": "Assistant Professor",
+  "affiliation": {"@type": "CollegeOrUniversity", "name": "Durham University", "department": {"@type": "Organization", "name": "Department of Computer Science"}},
+  "url": "https://bioflume.github.io/",
+  "sameAs": [
+    "https://orcid.org/0000-0002-5574-1629",
+    "https://scholar.google.com/citations?user=w6JdvocAAAAJ",
+    "https://github.com/bioflume",
+    "https://www.durham.ac.uk/staff/gokberk-kabacaoglu/"
+  ],
+  "image": "https://bioflume.github.io/assets/gokberk-kabacaoglu.jpg",
+  "knowsAbout": ["boundary integral equations", "Stokes flow", "fast algorithms", "scientific machine learning", "GPU computing", "MPI", "high-performance computing", "vesicles", "drops", "elastic fibres", "red blood cells"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="name" href="./">G. Kabacaoğlu</a>
+  <nav aria-label="Site">
+    <a href="./#algorithms">Algorithms</a>
+    <a href="./#examples">Examples</a>
+    <a href="./#stokesia">stokesia</a>
+    <a href="./#focus">Current focus</a>
+    <a href="./#publications">Publications</a>
+    <a href="bio.html">Bio and CV</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="intro wrap">
+  <div>
+    <h1>Gökberk Kabacaoğlu</h1>
+    <p class="role">Assistant Professor, Department of Computer Science, Durham University</p>
+  </div>
+  <p class="lede">I develop fast algorithms that simulate soft, elastic objects in viscous flow: cells, vesicles, drops and fibres. They are based on boundary integral equations, and I make them faster with scientific machine learning, MPI and GPU computing.</p>
+</section>
+
+<figure class="picture">
+  <img src="assets/suspension.svg" width="1400" height="550" alt="Simulation of red vesicles, amber drops and navy elastic fibres carried by three vortices side by side. The fibres bend, the drops stretch, and curved streamlines fill the space between them. Small dots run along every outline.">
+  <figcaption class="wrap"><strong>The equations are solved only on the surfaces.</strong> <b class="soft">Vesicles</b>, <b class="stiff">drops</b> and <b class="fibre">elastic fibres</b> bend and stretch in a row of vortices. The small dots along their outlines are the computational points; the fluid between them needs no mesh. Two-dimensional simulation with <a href="#stokesia">stokesia</a>.</figcaption>
+</figure>
+
+<section class="wrap block" id="algorithms">
+  <h2>Fast algorithms for Stokes flow</h2>
+  <div class="three">
+    <article>
+      <h3>Boundary integral equations</h3>
+      <p>At the scale of a cell, the flow obeys the linear Stokes equations, so we can compute it from the surfaces of the objects and walls alone. In return, every point on a surface interacts with all the others, and the integrals become hard to compute when two surfaces almost touch.</p>
+      <p>I develop algorithms that keep these simulations fast, stable and accurate. Our low-resolution algorithms, for example, run 10 to 100 times faster and still give accurate statistics for vesicle suspensions.</p>
+      <p class="refs"><a href="https://doi.org/10.1016/j.jcp.2017.12.023">J. Comput. Phys., 2018</a><a href="https://doi.org/10.1108/HFF-08-2024-0641">Drops, 2025</a><a href="https://doi.org/10.1016/j.jcp.2024.113081">Swimmers, 2024</a></p>
+    </article>
+    <article>
+      <h3>Scientific machine learning</h3>
+      <p>We replace the most expensive parts of a boundary integral solver with neural networks, and keep the long-range interactions in numerical form. Our first method, in 2019, was 10 times faster than a state-of-the-art scheme with the same number of unknowns, and it needed no retraining for a new geometry.</p>
+      <p>Its successor, VesNet, also learns the forces between vesicles that almost touch, so it can simulate dense suspensions.</p>
+      <p class="refs"><a href="https://doi.org/10.1103/PhysRevE.99.063313">Phys. Rev. E, 2019</a><a href="https://arxiv.org/abs/2606.25569">VesNet preprint, 2026</a></p>
+    </article>
+    <article>
+      <h3>MPI and GPU computing</h3>
+      <p>Our simulations of living cells run with MPI on multiple nodes and follow thousands of flexible fibres, with about a million unknowns. VesNet runs entirely on a GPU, more than 100 times faster than a multithreaded MATLAB boundary integral code on a CPU. In stokesia, the long-range sums run 32 to 97 times faster on an NVIDIA H200 GPU than on 16 CPU threads.</p>
+      <p>I also chair the <a href="bio.html#service">engineering panel of EuroHPC</a>, which reviews applications for time on Europe’s supercomputers.</p>
+      <p class="refs"><a href="https://doi.org/10.1038/s41567-023-02372-1">Nature Physics, 2024</a><a href="https://github.com/bioflume/Ves2Dpy">VesNet</a><a href="https://github.com/bioflume/stokesia2d">stokesia</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="examples" id="examples">
+  <div class="wrap block">
+    <h2>What the algorithms have shown</h2>
+    <div class="two">
+      <article>
+        <a class="panel" href="media/twisters-figure.jpg"><img src="media/twisters-figure.jpg" width="1600" height="1060" loading="lazy" alt="Figure 1 of the twisters preprint: shapes of a single fibre, a map of its regimes, and simulations of many fibres inside a sphere. In the last row the streamlines form one large vortex."></a>
+        <p class="venue">Nature Physics, 2024</p>
+        <h3>A vortex that spans a whole cell</h3>
+        <p>In the egg cell of the fruit fly, flexible fibres stand on the inner wall and carry molecular motors. Simulations of thousands of them showed how they bend together and drive a vortex as large as the cell, a “twister”. I worked on the simulation software and the analysis of its results.</p>
+        <p class="refs"><a href="https://doi.org/10.1038/s41567-023-02372-1">Paper</a><a href="https://arxiv.org/abs/2304.02112">arXiv</a></p>
+        <p class="credit">Figure 1 of Dutta et al., <a href="https://arxiv.org/abs/2304.02112">arXiv:2304.02112</a>, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
+      </article>
+      <article>
+        <a class="panel" href="media/spindle-figure.jpg"><img src="media/spindle-figure.jpg" width="1104" height="1280" loading="lazy" alt="Figure 3 of the spindle preprint: simulated flows inside a worm embryo for two kinds of pulling force, above microscope images and the flow measured in the embryo."></a>
+        <p class="venue">Nature Physics, 2024</p>
+        <h3>What positions the spindle before a cell divides</h3>
+        <p>In worm embryos, my colleagues cut the fibres around the spindle with a laser and measured the flow. We simulated the flow that each candidate force would drive. Together, the cuts and the flows point to forces that pull from the cell’s cortex. I worked on the flow simulations.</p>
+        <p class="refs"><a href="https://doi.org/10.1038/s41567-023-02223-z">Paper</a><a href="https://doi.org/10.1101/2021.11.21.469320">bioRxiv</a></p>
+        <p class="credit">Figure 3 of Wu et al., <a href="https://doi.org/10.1101/2021.11.21.469320">bioRxiv 2021.11.21.469320</a>, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
+      </article>
+    </div>
+    <article class="row">
+      <a class="panel panel--sim" href="assets/sorting.svg"><img src="assets/sorting.svg" width="1400" height="550" loading="lazy" alt="Two cells cross an array of round pillars. The soft red cell climbs along the tilted rows, and the stiff amber cell drops below a pillar."></a>
+      <div>
+        <p class="venue">Journal of Fluid Mechanics, 2019</p>
+        <h3>Sorting red blood cells of the same size</h3>
+        <p>Some diseases, such as malaria, change the mechanical properties of red blood cells. Our simulations showed how an array of pillars can separate cells of the same size: a cell that tilts enough to the flow drifts sideways, and the others follow the stream.</p>
+        <p class="refs"><a href="https://doi.org/10.1017/jfm.2018.829">Paper</a><a href="https://arxiv.org/abs/1711.07616">arXiv</a></p>
+        <p class="credit">Figure: new simulations with stokesia. The membrane of the amber cell is 100 times stiffer than that of the red one.</p>
+      </div>
+    </article>
+    <p class="method">All three use boundary integral equations. The two cell biology studies add slender-body theory for the fibres and a parallel fast multipole method for the long-range interactions.</p>
+  </div>
+</section>
+
+<section class="stokesia" id="stokesia">
+  <div class="wrap stokesia__in">
+    <div class="stokesia__text">
+      <h2><img src="assets/stokesia-logo-dark.svg" alt="stokesia" width="206" height="64"></h2>
+      <p class="lede">My open-source boundary integral code for vesicles, drops, elastic fibres and rigid particles in two-dimensional Stokes flow.</p>
+      <p>It runs on laptops, multicore nodes and GPUs, with a fast multipole method for large suspensions. You can script a simulation in Python, or describe it in your own words to an assistant that prepares the input files and the commands to run.</p>
+      <p>Version 0.1.0 came out on 31 December 2026 under the LGPL licence.</p>
+      <p class="buttons"><a class="main" href="https://bioflume.github.io/stokesia-site/">Visit the stokesia website</a><a href="https://github.com/bioflume/stokesia2d">Code on GitHub</a></p>
+      <p class="refs"><a href="https://github.com/bioflume/stokesia2d/blob/main/docs/report/stokesia-technical-report.pdf">Technical report</a><a href="https://doi.org/10.5281/zenodo.25849666">Cite: doi:10.5281/zenodo.25849666</a></p>
+    </div>
+    <figure>
+      <video controls muted loop playsinline preload="none" width="1120" height="540" poster="media/stokesia-vortices.jpg" aria-label="Movie: pink vesicles in a lattice of square vortices. The flow turns each group of vesicles into a spinning disc.">
+        <source src="media/stokesia-vortices.mp4" type="video/mp4">
+      </video>
+      <figcaption>Vesicles in a lattice of vortices, simulated with stokesia. The orange lines separate the vortices.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap other">
+    <h3>Other software</h3>
+    <p><a href="https://github.com/bioflume/Ves2Dpy">VesNet</a>, the neural network accelerated solver for vesicle suspensions, in PyTorch.</p>
+  </div>
+</section>
+
+<section class="wrap block" id="focus">
+  <h2>Current research focus</h2>
+  <div class="three">
+    <article>
+      <h3>Learn only the expensive part</h3>
+      <p>A neural network can replace a whole solver, or only part of it. I work on hybrid solvers: networks learn what is expensive, local and well-posed, while classical methods keep the long-range interactions and the conservation laws.</p>
+      <p>In VesNet, networks compute how a vesicle acts on itself and on its close neighbours, and boundary integrals couple all the vesicles.</p>
+      <p class="refs"><a href="https://arxiv.org/abs/2606.25569">VesNet preprint, 2026</a></p>
+    </article>
+    <article>
+      <h3>Notice when a fast solver is not reliable</h3>
+      <p>A fast solver is reliable only in some regimes, and a simulation can leave them without any warning. I am designing hybrid tools that notice when their solver is not reliable and switch to another one.</p>
+    </article>
+    <article>
+      <h3>Trustworthy research code from AI agents</h3>
+      <p>AI agents wrote nearly all of stokesia under my direction, and I am responsible for every result it produces. To see what its tests miss, other AI models planted faults in the code. The tests caught 88% and 92% of them in two rounds in November 2026, and 67% in the code added in December. We then added tests for the faults missed in December.</p>
+      <p class="refs"><a href="https://github.com/bioflume/stokesia2d/blob/main/TRUST.md">The evidence, with its failures</a><a href="https://github.com/bioflume/stokesia2d/blob/main/AI_USE.md">Who wrote what</a></p>
+    </article>
+  </div>
+  <div class="talk" id="talk">
+    <div>
+      <p class="venue">Talk at Imperial College London, 2026</p>
+      <h3>What should we learn? Operator learning and hybrid solvers for scientific simulation</h3>
+      <p>I gave this talk in the AI for Science Seminar of the Department of Mathematics. Its lessons for anyone who builds a neural solver:</p>
+      <ul>
+        <li>Build the structure of the problem into the network.</li>
+        <li>Compare it with the strongest classical solver, at equal accuracy or equal runtime.</li>
+        <li>Judge it on physical quantities, not only on its average error.</li>
+      </ul>
+    </div>
+    <figure>
+      <video controls muted loop playsinline preload="none" width="1280" height="614" poster="media/vesnet-suspension.jpg" aria-label="Movie: a rectangular block of 2,000 red vesicles in a channel is drawn out into an arrow shape by a parabolic flow.">
+        <source src="media/vesnet-suspension.mp4" type="video/mp4">
+      </video>
+      <figcaption>From the talk: 2,000 vesicles in a parabolic flow, simulated with VesNet at 1.4 seconds per time step on one NVIDIA GH200 GPU.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="pubs" id="publications">
+  <div class="wrap block">
+    <h2>Publications</h2>
+    <ol class="list">
+      <li><span class="year">2026</span><div><a href="https://arxiv.org/abs/2606.25569">VesNet: Neural network accelerated solver for simulating Stokesian vesicle suspensions</a><p>S. Zhong, <b>G. Kabacaoğlu</b>, G. Biros. Preprint, arXiv:2606.25569.</p></div></li>
+      <li><span class="year">2026</span><div><a href="https://doi.org/10.1364/BOE.609102">How morphology affects optical trapping of red blood cells in health and disease</a><p>E. Erdem, <b>G. Kabacaoğlu</b>, G. Volpe, A. Callegari, L. Biancofiore. <i>Biomedical Optics Express</i> 17(10).</p></div></li>
+      <li><span class="year">2026</span><div><a href="https://doi.org/10.1108/HFF-02-2026-0237">Machine-learning-assisted aerodynamic prediction and design selection of NACA airfoils at high Mach numbers</a><p>K. Dülger, B. Çetin, <b>G. Kabacaoğlu</b>. <i>International Journal of Numerical Methods for Heat and Fluid Flow</i>.</p></div></li>
+      <li><span class="year">2025</span><div><a href="https://doi.org/10.1108/HFF-08-2024-0641">Isogeometric boundary element formulation to simulate droplets in microchannel confinement</a><p>Ö. Gümüş, <b>G. Kabacaoğlu</b>, B. Çetin. <i>International Journal of Numerical Methods for Heat and Fluid Flow</i> 35(6).</p></div></li>
+      <li><span class="year">2024</span><div><a href="https://doi.org/10.1016/j.jcp.2024.113081">Mapping flagellated swimmers to surface-slip driven swimmers</a><p>H. Gidituri, <b>G. Kabacaoğlu</b>, M. Ellero, F. Balboa Usabiaga. <i>Journal of Computational Physics</i> 510. <a href="https://arxiv.org/abs/2302.05121">arXiv</a></p></div></li>
+      <li><span class="year">2024</span><div><a href="https://doi.org/10.1038/s41567-023-02372-1">Self-organized intracellular twisters</a><p>S. Dutta, R. Farhadifar, W. Lu, <b>G. Kabacaoğlu</b>, R. Blackwell, D. B. Stein, M. Lakonishok, V. I. Gelfand, S. Y. Shvartsman, M. J. Shelley. <i>Nature Physics</i> 20(4). <a href="https://arxiv.org/abs/2304.02112">arXiv</a></p></div></li>
+      <li><span class="year">2024</span><div><a href="https://doi.org/10.1038/s41567-023-02223-z">Laser ablation and fluid flows reveal the mechanism behind spindle and centrosome positioning</a><p>H.-Y. Wu, <b>G. Kabacaoğlu</b>, E. Nazockdast, H.-C. Chang, M. J. Shelley, D. J. Needleman. <i>Nature Physics</i> 20(1).</p></div></li>
+      <li><span class="year">2023</span><div><a href="https://doi.org/10.1103/PhysRevE.107.044608">Cross-stream migration of a vesicle in vortical flows</a><p><b>G. Kabacaoğlu</b>, E. Lushi. <i>Physical Review E</i> 107(4). <a href="https://arxiv.org/abs/2212.01836">arXiv</a></p></div></li>
+      <li><span class="year">2019</span><div><a href="https://doi.org/10.1103/PhysRevE.99.063313">Machine learning acceleration of simulations of Stokesian suspensions</a><p><b>G. Kabacaoğlu</b>, G. Biros. <i>Physical Review E</i> 99(6). <a href="https://arxiv.org/abs/1903.05278">arXiv</a></p></div></li>
+      <li><span class="year">2019</span><div><a href="https://doi.org/10.1017/jfm.2018.829">Sorting same-size red blood cells in deep deterministic lateral displacement devices</a><p><b>G. Kabacaoğlu</b>, G. Biros. <i>Journal of Fluid Mechanics</i> 859. <a href="https://arxiv.org/abs/1711.07616">arXiv</a></p></div></li>
+      <li><span class="year">2018</span><div><a href="https://doi.org/10.1103/PhysRevFluids.3.124201">Optimal design of deterministic lateral displacement device for viscosity-contrast-based cell sorting</a><p><b>G. Kabacaoğlu</b>, G. Biros. <i>Physical Review Fluids</i> 3(12). <a href="https://arxiv.org/abs/1805.08849">arXiv</a></p></div></li>
+      <li><span class="year">2018</span><div><a href="https://doi.org/10.1016/j.jcp.2017.12.023">Low-resolution simulations of vesicle suspensions in 2D</a><p><b>G. Kabacaoğlu</b>, B. Quaife, G. Biros. <i>Journal of Computational Physics</i> 357. <a href="https://arxiv.org/abs/1702.04709">arXiv</a></p></div></li>
+      <li><span class="year">2017</span><div><a href="https://doi.org/10.1063/1.4975154">Quantification of mixing in vesicle suspensions using numerical simulations in two dimensions</a><p><b>G. Kabacaoğlu</b>, B. Quaife, G. Biros. <i>Physics of Fluids</i> 29(2).</p></div></li>
+      <li><span class="year">2015</span><div><a href="https://doi.org/10.1007/s00466-015-1179-5">Homogenization of soft interfaces in time-dependent hydrodynamic lubrication</a><p><b>G. Kabacaoğlu</b>, İ. Temizer. <i>Computational Mechanics</i> 56(3).</p></div></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap foot__in">
+    <div>
+      <h2>Contact</h2>
+      <p class="lede">If you would like to use stokesia, work together or invite me to speak, please write to me.</p>
+      <p><a class="mail" href="mailto:gokberk.kabacaoglu@durham.ac.uk">gokberk.kabacaoglu@durham.ac.uk</a></p>
+    </div>
+    <ul>
+      <li><a href="https://scholar.google.com/citations?user=w6JdvocAAAAJ">Google Scholar</a></li>
+      <li><a href="https://orcid.org/0000-0002-5574-1629">ORCID</a></li>
+      <li><a href="https://github.com/bioflume">GitHub</a></li>
+      <li><a href="https://www.durham.ac.uk/staff/gokberk-kabacaoglu/">Durham profile</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
